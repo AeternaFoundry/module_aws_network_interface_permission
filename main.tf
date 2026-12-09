@@ -5,5 +5,13 @@ resource "aws_network_interface_permission" "network_interface_permissions" {
   network_interface_id = each.value.network_interface_id
   permission           = each.value.permission
   region               = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
